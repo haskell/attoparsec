@@ -1,3 +1,9 @@
+# 0.15.0
+
+* Change equational constraints:
+  - `a ~ Text => IsString (Parser a)` to `a ~ () => IsString (Parser a)`
+  - `a ~ ByteString => IsString (Parser a)` to `a ~ () => IsString (Parser a)`
+
 # 0.14.4
 
 * Fix a segmentation fault when built against `text-2.0`

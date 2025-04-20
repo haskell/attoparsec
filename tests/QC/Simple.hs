@@ -18,7 +18,7 @@ import qualified Data.Attoparsec.ByteString.Char8 as A
 t_issue75 = expect issue75 "ab" (A.Done "" "b")
 
 issue75 :: A.Parser ByteString
-issue75 = "a" >> ("b" <|> "")
+issue75 = "a" >> (A.string "b" <|> A.string "")
 
 expect :: (Show r, Eq r) => A.Parser r -> ByteString -> A.Result r -> Property
 expect p input wanted =

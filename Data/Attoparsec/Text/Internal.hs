@@ -66,7 +66,7 @@ module Data.Attoparsec.Text.Internal
     ) where
 
 import Control.Applicative ((<|>), (<$>), pure, (*>))
-import Control.Monad (when)
+import Control.Monad (void, when)
 import Data.Attoparsec.Combinator ((<?>))
 import Data.Attoparsec.Internal
 import Data.Attoparsec.Internal.Types hiding (Parser, Failure, Success)
@@ -88,8 +88,8 @@ type Result = IResult Text
 type Failure r = T.Failure Text Buffer r
 type Success a r = T.Success Text Buffer a r
 
-instance (a ~ Text) => IsString (Parser a) where
-    fromString = string . T.pack
+instance a ~ () => IsString (Parser a) where
+    fromString = void . string . T.pack
 
 -- | The parser @satisfy p@ succeeds for any character for which the
 -- predicate @p@ returns 'True'. Returns the character that is

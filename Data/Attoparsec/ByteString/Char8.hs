@@ -151,8 +151,8 @@ import qualified Data.Attoparsec.Internal as I
 import qualified Data.ByteString as B8
 import qualified Data.ByteString.Char8 as B
 
-instance (a ~ B.ByteString) => IsString (Parser a) where
-    fromString = I.string . B.pack
+instance a ~ () => IsString (Parser a) where
+    fromString = void . I.string . B.pack
 
 -- $encodings
 --

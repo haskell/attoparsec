@@ -44,13 +44,13 @@ genome = bgroup "genome" [
         geneTL = rechunkT 4 geneT
 
 searchBS :: B.Parser ByteString
-searchBS = "caac" *> ("aaca" <|> "aact")
+searchBS = "caac" *> (B.string "aaca" <|> B.string "aact")
 
 searchBSCI :: B.Parser ByteString
 searchBSCI = B.stringCI "CAAC" *> (B.stringCI "AACA" <|> B.stringCI "AACT")
 
 searchT :: T.Parser Text
-searchT = "caac" *> ("aaca" <|> "aact")
+searchT = "caac" *> (T.string "aaca" <|> T.string "aact")
 
 searchTCI :: T.Parser Text
 searchTCI = T.asciiCI "CAAC" *> (T.asciiCI "AACA" <|> T.asciiCI "AACT")

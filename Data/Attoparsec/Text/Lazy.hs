@@ -16,7 +16,7 @@
 -- Simple, efficient combinator parsing that can consume lazy 'Text'
 -- strings, loosely based on the Parsec library.
 --
--- This is essentially the same code as in the 'Data.Attoparsec.Text'
+-- This is essentially the same code as in the "Data.Attoparsec.Text"
 -- module, only with a 'parse' function that can consume a lazy
 -- 'Text' incrementally, and a 'Result' type that does not allow
 -- more input to be fed in.  Think of this as suitable for use with a

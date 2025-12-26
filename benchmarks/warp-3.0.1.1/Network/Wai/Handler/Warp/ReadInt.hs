@@ -17,8 +17,7 @@ module Network.Wai.Handler.Warp.ReadInt (
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as S
 import Data.Int (Int64)
-import GHC.Prim
-import GHC.Types
+import GHC.Exts
 import GHC.Word
 
 {-# INLINE readInt #-}

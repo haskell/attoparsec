@@ -119,8 +119,3 @@ quotedString = AB.scan False $ \s c -> if s then Just False
                                        else if c == doubleQuote
                                             then Nothing
                                             else Just (c == backslash)
-
-#if !MIN_VERSION_base(4,5,0)
-unsafeShiftL :: Bits a => a -> Int -> a
-unsafeShiftL = shiftL
-#endif

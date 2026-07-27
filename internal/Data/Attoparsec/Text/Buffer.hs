@@ -31,6 +31,10 @@ module Data.Attoparsec.Text.Buffer
     , unbufferAt
     , length
     , pappend
+    , isValidIterOffset
+    , isValidIterText
+    , isValidIterBufferOffset
+    , isValidIterBuffer
     , iter
     , iter_
     , substring
@@ -45,8 +49,10 @@ import Data.Semigroup (Semigroup(..))
 import Data.Text ()
 import Data.Text.Internal (Text(..))
 #if MIN_VERSION_text(2,0,0)
+import Data.Text.Encoding (decodeUtf8Lenient, encodeUtf8)
 import Data.Text.Internal.Encoding.Utf8 (utf8LengthByLeader)
-import Data.Text.Unsafe (iterArray, lengthWord8)
+import qualified Data.Text.Unsafe as U (iter)
+import Data.Text.Unsafe (dropWord8, iterArray, lengthWord8)
 #else
 import Data.Bits (shiftR)
 import Data.Text.Internal.Encoding.Utf16 (chr2)
@@ -162,6 +168,28 @@ dropCodeUnits s (Buf arr off len _ _) =
   assert (s >= 0 && s <= len) $
   Text arr (off+s) (len-s)
 {-# INLINE dropCodeUnits #-}
+
+isValidIterOffset :: Text -> Int -> Bool
+isValidIterOffset t i =
+    i < lengthWord8 t &&  (dropWord8 i t) == (decodeUtf8Lenient $ encodeUtf8 $ dropWord8 i t)
+{-# INLINE isValidIterOffset #-}
+
+isValidIterText :: Text -> Bool
+isValidIterText t =
+    lengthWord8 t >= 0 && (
+        lengthWord8 t == 0
+     || lengthWord8 t  > 0 && isValidIterOffset t 0 && isValidIterText (dropWord8 (iterCount $ U.iter t 0) t )
+    )
+  where iterCount (Iter c q) = q
+{-# INLINE isValidIterText #-}
+
+isValidIterBufferOffset :: Buffer -> Int -> Bool
+isValidIterBufferOffset t i = isValidIterOffset (unbuffer t) i
+{-# INLINE isValidIterBufferOffset #-}
+
+isValidIterBuffer :: Buffer -> Bool
+isValidIterBuffer t = isValidIterText (unbuffer t)
+{-# INLINE isValidIterBuffer #-}
 
 -- | /O(1)/ Iterate (unsafely) one step forwards through a UTF-8
 -- array, returning the current character and the delta to add to give

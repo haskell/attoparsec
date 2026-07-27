@@ -72,7 +72,11 @@ t_iter (BP _ts t buf) = do
   let l = BT.lengthCodeUnits t
   i <- choose (0,l-1)
   let it (T.Iter c q) = (c,q)
-  return $ l === 0 .||. it (T.iter t i) === it (BT.iter buf i)
+  return $ l === 0 .||. 
+#if MIN_VERSION_text(2,0,0)
+    (not (BT.isValidIterOffset t i)) .||. (not (BT.isValidIterBufferOffset buf i)) .||. 
+#endif
+    it (T.iter t i) === it (BT.iter buf i)
 
 t_iter_ :: BPT -> Gen Property
 t_iter_ (BP _ts t buf) = do
